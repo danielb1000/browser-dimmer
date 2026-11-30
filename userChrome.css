@@ -1,0 +1,150 @@
+/* === Pure OLED Black Chrome === */
+:root {
+  --lwt-accent-color: #000000 !important;
+  --toolbar-bgcolor: #000000 !important;
+  --tabpanel-background-color: #000000 !important;
+  --chrome-content-separator-color: #111111 !important;
+  --lwt-tab-line-color: #222222 !important;
+  --tab-selected-outline-color: #222222 !important;
+  --lwt-background-tab-separator-color: #161616 !important;
+  --toolbarseparator-color: #161616 !important;
+  --toolbar-field-background-color: #000000 !important;
+  --toolbar-field-focus-background-color: #050505 !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: #262626 !important;
+}
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar,
+#tabbrowser-tabpanels,
+findbar {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-color: #111111 !important;
+}
+
+/* Dim the vertical divider next to Firefox View */
+#tabbrowser-tabs {
+  border-inline-start-color: #161616 !important;
+}
+
+/* Keep active tab dark with only a subtle border (overrides theme white tab_line) 
+.tab-background:is([selected], [multiselected]) {
+  background: #0a0a0a !important;
+  border: 1px solid #222222 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+*/
+
+/* === No Extra Darkening When Firefox Window Is Unfocused === */
+#navigator-toolbox:-moz-window-inactive,
+#TabsToolbar:-moz-window-inactive,
+#nav-bar:-moz-window-inactive,
+#PersonalToolbar:-moz-window-inactive,
+#tabbrowser-tabs:-moz-window-inactive,
+.tab-content:-moz-window-inactive {
+  opacity: 1 !important;
+}
+
+/* === Default Dim + Subtle Greyscale (when cursor is away from top bar) === */
+.tab-icon-image,
+#PersonalToolbar .toolbarbutton-icon {
+  filter: grayscale(55%) !important; /* 0% = full color, 100% = full grayscale */
+  opacity: 0.25 !important;
+  transition: opacity 0.15s ease, filter 0.15s ease !important;
+}
+
+/* Slightly brighter & more colorful for the active tab */
+.tabbrowser-tab[selected] .tab-icon-image {
+  filter: grayscale(30%) !important;
+  opacity: 0.45 !important;
+}
+
+.tab-label,
+#PersonalToolbar .toolbarbutton-text {
+  opacity: 0.45 !important;
+  transition: opacity 0.15s ease !important;
+}
+
+.tab-close-button {
+  opacity: 0.25 !important;
+  transition: opacity 0.15s ease !important;
+}
+
+/* All Tab Bar & Nav Bar buttons (Firefox View, +, All Tabs, Window Controls, Extensions, VPN, Menu) */
+#TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-icon,
+#TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-badge-stack,
+#TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-text,
+#nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-icon,
+#nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-badge-stack,
+#nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-text,
+.titlebar-button {
+  opacity: 0.35 !important;
+  filter: grayscale(35%) !important;
+  transition: opacity 0.15s ease, filter 0.15s ease !important;
+}
+
+/* Address Bar background, text, shield, lock, zoom pill & page actions */
+#urlbar-background {
+  background-color: #000000 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#urlbar:is([focused], [open]) > #urlbar-background {
+  background-color: #050505 !important;
+  border: 1px solid #262626 !important;
+}
+
+#urlbar-input,
+#trust-icon-container,
+#tracking-protection-icon-container,
+#identity-box,
+#urlbar-searchmode-switcher,
+#urlbar-zoom-button,
+#page-action-buttons {
+  opacity: 0.4 !important;
+  filter: grayscale(35%) !important;
+  transition: opacity 0.15s ease, filter 0.15s ease !important;
+}
+
+#urlbar-zoom-button {
+  background-color: #141414 !important;
+  border: 1px solid #222222 !important;
+}
+
+/* === Full Brightness & Original Color Whenever Cursor Is Up in the Top Bar === */
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) .tab-icon-image,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #PersonalToolbar .toolbarbutton-icon,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) .tab-label,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #PersonalToolbar .toolbarbutton-text,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-icon,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-badge-stack,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #TabsToolbar :is(toolbarbutton, .toolbarbutton-1):not(.titlebar-button) > .toolbarbutton-text,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-icon,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-badge-stack,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) #nav-bar :is(toolbarbutton, .toolbarbutton-1) > .toolbarbutton-text,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) .titlebar-button,
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) :is(
+  #urlbar-input,
+  #trust-icon-container,
+  #tracking-protection-icon-container,
+  #identity-box,
+  #urlbar-searchmode-switcher,
+  #urlbar-zoom-button,
+  #page-action-buttons
+) {
+  opacity: 1 !important;
+  filter: grayscale(0%) !important;
+}
+
+#navigator-toolbox:is(:hover, :has(#urlbar:is([focused], [open])), :has(toolbarbutton[open])) .tab-close-button {
+  opacity: 0.7 !important;
+}
+
+.tab-close-button:hover {
+  opacity: 1 !important;
+}

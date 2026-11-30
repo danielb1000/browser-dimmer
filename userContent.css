@@ -1,0 +1,15 @@
+/* === Pure OLED Black Scrollbar Track (maximizes Ctrl+F tickmark contrast) === */
+:root,
+html,
+body {
+  scrollbar-color: #2e2e2e #000000 !important;
+  scrollbar-width: auto !important;
+}
+
+/* === Eliminate Bright Flashes on Blank / New Tab Pages === */
+@-moz-document url(about:blank), url(about:newtab), url(about:home), url(about:privatebrowsing) {
+  html,
+  body {
+    background-color: #000000 !important;
+  }
+}
